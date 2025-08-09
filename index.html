@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Impresa Edile Fantoni Gianni | Costruzioni e Ristrutturazioni dal 1970</title>
+    <meta name="description" content="Impresa Edile Fantoni Gianni, specializzata in nuove costruzioni, ristrutturazioni e lavori edili. Esperienza, passione e professionalità al vostro servizio dal 1970.">
+    <meta name="keywords" content="impresa edile, costruzioni, ristrutturazioni, Fantoni Gianni, edilizia, Italia, coperture, cappotti termici">
+
+    <!-- Google Fonts: Montserrat & Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- AOS (Animate On Scroll) Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Boxicons -->
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+    <style>
+        :root {
+            --slate-blue: #34495E;
+            --warm-stone: #F1F1F1;
+            --terracotta: #E87461;
+            --charcoal: #2C3E50;
+            --white: #FFFFFF;
+
+            --font-heading: 'Montserrat', sans-serif;
+            --font-body: 'Lora', serif;
+
+            --nav-height: 80px;
+        }
+
+        /* --- BASE & RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--warm-stone);
+            font-family: var(--font-body);
+            color: var(--charcoal);
+            line-height: 1.7;
+            overflow-x: hidden;
+            cursor: none;
+        }
+        
+        body.nav-active {
+            overflow-y: hidden;
+        }
+
+        /* --- CURSOR EFFECT --- */
+        .cursor, .cursor-follower {
+            position: fixed;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            border-radius: 50%;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor {
+            width: 8px;
+            height: 8px;
+            background-color: var(--terracotta);
+            transition: width 0.2s ease, height 0.2s ease;
+        }
+
+        .cursor-follower {
+            width: 40px;
+            height: 40px;
+            border: 1px solid var(--terracotta);
+            transition: transform 0.3s ease-out, background-color 0.3s ease, border-color 0.3s ease, width 0.3s ease, height 0.3s ease;
+        }
+
+        body:hover .cursor, body:hover .cursor-follower {
+            opacity: 1;
+        }
+
+        .cursor-grow {
+            transform: translate(-50%, -50%) scale(2.5);
+            background-color: rgba(232, 116, 97, 0.2);
+            border-color: rgba(232, 116, 97, 0.5);
+        }
+        
+        .cursor-hide .cursor {
+            width: 0;
+            height: 0;
+        }
+        
+        /* --- TYPOGRAPHY & UTILS --- */
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--slate-blue);
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 3.5rem; }
+        h2 { font-size: 2.5rem; margin-bottom: 1.5rem; }
+        h3 { font-size: 1.75rem; }
+        h4 { font-size: 1.25rem; font-weight: 600;}
+
+        p { margin-bottom: 1rem; }
+        a { color: var(--terracotta); text-decoration: none; transition: color 0.3s ease; }
+        a:hover { color: var(--slate-blue); }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-subtitle {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--terracotta);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: var(--terracotta);
+            color: var(--white);
+            font-family: var(--font-heading);
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 2px solid var(--terracotta);
+            box-shadow: 0 5px 15px rgba(232, 116, 97, 0.2);
+        }
+        .btn:hover {
+            background-color: transparent;
+            color: var(--terracotta);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(232, 116, 97, 0.3);
+        }
+        .btn-outline {
+            background-color: transparent;
+            color: var(--slate-blue);
+            border-color: var(--slate-blue);
+        }
+        .btn-outline:hover {
+            background-color: var(--slate-blue);
+            color: var(--white);
+        }
+
+        /* --- HEADER --- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            z-index: 1000;
+            transition: background-color 0.3s ease, box-shadow 0.3s ease, height 0.3s ease;
+        }
+
+        .header.scrolled {
+            height: 70px;
+            background-color: rgba(241, 241, 241, 0.9);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 10px rgba(44, 62, 80, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-family: var(--font-heading);
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--slate-blue);
+            text-decoration: none;
+        }
+        .logo-circle {
+            width: 40px;
+            height: 40px;
+            background-color: var(--slate-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            font-size: 1.8rem;
+            margin-right: 10px;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover .logo-circle {
+            transform: rotate(360deg);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        .nav-links li {
+            margin: 0 20px;
+        }
+        .nav-links a {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            color: var(--slate-blue);
+            text-decoration: none;
+            position: relative;
+            padding-bottom: 5px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--terracotta);
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .header .btn {
+            padding: 10px 24px;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-around;
+            width: 25px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            z-index: 1001;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--slate-blue);
+            border-radius: 5px;
+            transition: all 0.3s linear;
+            position: relative;
+            transform-origin: 1px;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-video-bg {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: auto;
+            height: auto;
+            min-width: 100%;
+            min-height: 100%;
+            transform: translate(-50%, -50%);
+            z-index: -2;
+            object-fit: cover;
+        }
+        #home::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.6);
+            z-index: -1;
+        }
+        .hero-content {
+            max-width: 800px;
+        }
+        .hero-content h1 {
+            color: var(--white);
+            font-weight: 800;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+            margin-bottom: 1rem;
+        }
+        .hero-content p {
+            font-size: 1.25rem;
+            font-style: italic;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+        }
+
+        /* --- PROMISE SECTION --- */
+        #promise {
+            background-color: var(--white);
+        }
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            text-align: center;
+        }
+        .promise-item .icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background-color: var(--warm-stone);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            border: 2px solid var(--slate-blue);
+            transition: all 0.3s ease;
+        }
+        .promise-item .icon-wrapper i {
+            font-size: 2.5rem;
+            color: var(--slate-blue);
+            transition: all 0.3s ease;
+        }
+        .promise-item:hover .icon-wrapper {
+            background-color: var(--slate-blue);
+            border-color: var(--terracotta);
+            transform: translateY(-5px);
+        }
+        .promise-item:hover .icon-wrapper i {
+            color: var(--white);
+        }
+
+        /* --- PROJECTS SECTION --- */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        .project-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(44, 62, 80, 0.1);
+        }
+        .project-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover img {
+            transform: scale(1.1);
+        }
+        .project-card-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(44, 62, 80, 0.9), transparent);
+            color: var(--white);
+            padding: 40px 20px 20px;
+            transform: translateY(100%);
+            transition: transform 0.5s ease;
+        }
+        .project-card:hover .project-card-overlay {
+            transform: translateY(0);
+        }
+        .project-card-overlay h4 {
+            color: var(--white);
+            margin-bottom: 0.5rem;
+        }
+        .project-card-overlay p {
+            margin-bottom: 0;
+            font-size: 0.9rem;
+        }
+        .text-center { text-align: center; }
+        .mt-4 { margin-top: 4rem; }
+
+        /* --- SERVICES SECTION --- */
+        #servizi {
+            background-color: var(--white);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        .service-item {
+            padding: 30px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .service-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--terracotta);
+            box-shadow: 0 10px 30px rgba(44, 62, 80, 0.1);
+        }
+        .service-item .icon {
+            font-size: 3rem;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+            line-height: 1;
+        }
+
+        /* --- STORY (CHI SIAMO) SECTION --- */
+        .story-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        .story-content, .story-image {
+            flex: 1;
+        }
+        .story-image img {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: -15px 15px 0px var(--terracotta);
+        }
+        
+        /* --- TIMELINE --- */
+        #chi-siamo {
+            background: var(--slate-blue);
+            color: var(--warm-stone);
+        }
+        #chi-siamo h2, #chi-siamo h3 {
+            color: var(--white);
+        }
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 50px auto;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--terracotta);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            box-shadow: 0 0 10px var(--terracotta);
+        }
+        .timeline-container {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+        .timeline-container.left { left: 0; }
+        .timeline-container.right { left: 50%; }
+
+        .timeline-container::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--white);
+            border: 4px solid var(--terracotta);
+            top: 25px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        .timeline-container.right::after { left: -10px; }
+        
+        .timeline-container.left::before, .timeline-container.right::before {
+            content: " ";
+            height: 0;
+            position: absolute;
+            top: 30px;
+            width: 0;
+            z-index: 1;
+            border: medium solid var(--warm-stone);
+        }
+        .timeline-container.left::before { right: 30px; border-width: 10px 0 10px 10px; border-color: transparent transparent transparent var(--warm-stone); }
+        .timeline-container.right::before { left: 30px; border-width: 10px 10px 10px 0; border-color: transparent var(--warm-stone) transparent transparent; }
+        
+        .timeline-content {
+            padding: 20px;
+            background-color: var(--warm-stone);
+            position: relative;
+            border-radius: 6px;
+            color: var(--charcoal);
+        }
+        .timeline-content h3 { color: var(--slate-blue); }
+
+        /* --- TESTIMONIALS --- */
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+            height: 250px;
+        }
+        .testimonial {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+        }
+        .testimonial.active {
+            opacity: 1;
+        }
+        .testimonial-quote {
+            font-size: 1.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            color: var(--slate-blue);
+        }
+        .testimonial-author {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            color: var(--charcoal);
+        }
+        .testimonial-author span {
+            display: block;
+            font-family: var(--font-body);
+            font-weight: 400;
+            font-size: 0.9rem;
+            color: var(--terracotta);
+        }
+
+        /* --- CONTACT --- */
+        #contatti {
+            background-color: var(--white);
+        }
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: flex-start;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .contact-info-item .icon {
+            font-size: 2rem;
+            color: var(--terracotta);
+            margin-right: 20px;
+            min-width: 32px;
+        }
+        .contact-form .form-group {
+            margin-bottom: 20px;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 15px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .contact-form input:focus, .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            box-shadow: 0 0 0 3px rgba(232, 116, 97, 0.3);
+        }
+        .contact-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* --- FOOTER --- */
+        .footer {
+            background-color: var(--charcoal);
+            color: var(--warm-stone);
+            padding: 60px 0;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+        }
+        .footer-col h4 {
+            font-family: var(--font-heading);
+            color: var(--white);
+            margin-bottom: 1.5rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col li {
+            margin-bottom: 10px;
+        }
+        .footer-col a {
+            color: var(--warm-stone);
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+        .footer-col a:hover {
+            opacity: 1;
+            color: var(--terracotta);
+        }
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            line-height: 40px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 1.2rem;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .social-links a:hover {
+            background-color: var(--terracotta);
+            border-color: var(--terracotta);
+        }
+        .footer-bottom {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        /* --- RESPONSIVE DESIGN --- */
+        @media (max-width: 992px) {
+            h1 { font-size: 2.8rem; }
+            h2 { font-size: 2rem; }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100vh;
+                background-color: var(--warm-stone);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transform: translateX(100%);
+                transition: transform 0.4s ease-in-out;
+            }
+            .nav-links.active {
+                transform: translateX(0);
+            }
+            .nav-links li {
+                margin: 20px 0;
+            }
+            .nav-links a {
+                font-size: 1.5rem;
+            }
+            .header .btn { display: none; }
+            .hamburger { display: flex; }
+
+            .nav-active .hamburger span:nth-child(1) { transform: rotate(45deg); }
+            .nav-active .hamburger span:nth-child(2) { opacity: 0; transform: translateX(-20px); }
+            .nav-active .hamburger span:nth-child(3) { transform: rotate(-45deg); }
+            
+            .story-wrapper { flex-direction: column; }
+            .story-image { margin-top: 40px; }
+            
+            .contact-wrapper { grid-template-columns: 1fr; }
+        }
+        
+        @media (max-width: 768px) {
+            section { padding: 80px 0; }
+            h1 { font-size: 2.2rem; }
+            .hero-content p { font-size: 1.1rem; }
+
+            .timeline::after { left: 20px; }
+            .timeline-container { width: 100%; padding-left: 60px; padding-right: 15px; }
+            .timeline-container.left, .timeline-container.right { left: 0; }
+            .timeline-container::after { left: 10px; }
+            .timeline-container.left::before, .timeline-container.right::before {
+                left: 50px;
+                border-width: 10px 10px 10px 0;
+                border-color: transparent var(--warm-stone) transparent transparent;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            body { cursor: auto; }
+            .cursor, .cursor-follower { display: none; }
+            .header { padding: 0 20px; }
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.6rem; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <a href="#home" class="logo interactive-element">
+            <span class="logo-circle">F</span> Fantoni Gianni
+        </a>
+        <nav>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" class="nav-link interactive-element">Home</a></li>
+                <li><a href="#chi-siamo" class="nav-link interactive-element">Chi Siamo</a></li>
+                <li><a href="#servizi" class="nav-link interactive-element">Servizi</a></li>
+                <li><a href="#progetti" class="nav-link interactive-element">Progetti</a></li>
+                <li><a href="#contatti" class="nav-link interactive-element">Contatti</a></li>
+            </ul>
+        </nav>
+        <a href="#contatti" class="btn interactive-element">Richiedi un Preventivo</a>
+        <button class="hamburger" id="hamburger" aria-label="Menu Toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home">
+            <video class="hero-video-bg" autoplay muted loop playsinline poster="https://images.pexels.com/photos/209861/pexels-photo-209861.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2">
+                <source src="https://videos.pexels.com/video-files/853874/853874-hd_1920_1080_25fps.mp4" type="video/mp4">
+                Il tuo browser non supporta il tag video.
+            </video>
+            <div class="hero-content">
+                <h1 data-aos="fade-down" data-aos-duration="1000">Dal 1970, costruiamo valore che dura nel tempo.</h1>
+                <p data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Esperienza, passione e professionalità al servizio dei vostri sogni.</p>
+                <div data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">
+                    <a href="#progetti" class="btn interactive-element">Scopri i nostri lavori</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Promise Section -->
+        <section id="promise">
+            <div class="container">
+                <div class="promise-grid">
+                    <div class="promise-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="icon-wrapper"><i class='bx bxs-hard-hat'></i></div>
+                        <h3>Esperienza</h3>
+                        <p>Oltre 50 anni di storia nel settore edile, tramandando la conoscenza di generazione in generazione.</p>
+                    </div>
+                    <div class="promise-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="icon-wrapper"><i class='bx bxs-badge-check'></i></div>
+                        <h3>Qualità</h3>
+                        <p>Utilizziamo solo materiali certificati e le migliori tecniche costruttive per un risultato impeccabile.</p>
+                    </div>
+                    <div class="promise-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="icon-wrapper"><i class='bx bxs-group'></i></div>
+                        <h3>Affidabilità</h3>
+                        <p>Un'impresa a conduzione familiare che mette il cliente al centro di ogni progetto, garantendo trasparenza e serietà.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="progetti">
+            <div class="container text-center">
+                <span class="section-subtitle" data-aos="fade-up">Portfolio</span>
+                <h2 data-aos="fade-up" data-aos-delay="100">I Nostri Capolavori</h2>
+                <p class="section-intro" data-aos="fade-up" data-aos-delay="200" style="max-width: 600px; margin: 0 auto 3rem;">Ogni progetto è una storia di successo. Esplora le nostre realizzazioni più recenti.</p>
+
+                <div class="portfolio-grid">
+                    <a href="#" class="project-card interactive-element" data-aos="zoom-in" data-aos-delay="100">
+                        <img src="https://images.pexels.com/photos/1115804/pexels-photo-1115804.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Villa moderna residenziale">
+                        <div class="project-card-overlay">
+                            <h4>Villa Moderna a Como</h4>
+                            <p>Nuova Costruzione Residenziale</p>
+                        </div>
+                    </a>
+                    <a href="#" class="project-card interactive-element" data-aos="zoom-in" data-aos-delay="200">
+                        <img src="https://images.pexels.com/photos/206172/pexels-photo-206172.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Ristrutturazione casale rustico">
+                        <div class="project-card-overlay">
+                            <h4>Casale Toscano</h4>
+                            <p>Ristrutturazione Conservativa</p>
+                        </div>
+                    </a>
+                    <a href="#" class="project-card interactive-element" data-aos="zoom-in" data-aos-delay="300">
+                        <img src="https://images.pexels.com/photos/2251247/pexels-photo-2251247.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Interno di un ufficio ristrutturato">
+                        <div class="project-card-overlay">
+                            <h4>Uffici Direzionali a Milano</h4>
+                            <p>Edilizia Commerciale</p>
+                        </div>
+                    </a>
+                </div>
+                <div class="mt-4" data-aos="fade-up">
+                    <a href="#" class="btn btn-outline interactive-element">Vedi tutti i progetti</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servizi">
+            <div class="container text-center">
+                <span class="section-subtitle" data-aos="fade-up">Cosa Facciamo</span>
+                <h2 data-aos="fade-up" data-aos-delay="100">I Nostri Servizi</h2>
+                 <p class="section-intro" data-aos="fade-up" data-aos-delay="200" style="max-width: 600px; margin: 0 auto 3rem;">Offriamo una gamma completa di servizi edili per soddisfare ogni esigenza, dal privato all'industria.</p>
+                <div class="services-grid">
+                    <div class="service-item" data-aos="fade-up" data-aos-delay="100">
+                        <div class="icon"><i class='bx bx-home-alt'></i></div>
+                        <h4>Nuove Costruzioni</h4>
+                        <p>Realizziamo la casa dei tuoi sogni, dalle fondamenta alle finiture, con soluzioni chiavi in mano.</p>
+                    </div>
+                    <div class="service-item" data-aos="fade-up" data-aos-delay="200">
+                        <div class="icon"><i class='bx bx-buildings'></i></div>
+                        <h4>Ristrutturazioni</h4>
+                        <p>Trasformiamo e valorizziamo immobili esistenti, migliorando estetica, funzionalità ed efficienza energetica.</p>
+                    </div>
+                    <div class="service-item" data-aos="fade-up" data-aos-delay="300">
+                        <div class="icon"><i class='bx bxs-shield-alt-2'></i></div>
+                        <h4>Coperture e Tetti</h4>
+                        <p>Interventi di rifacimento, manutenzione e isolamento tetti per la massima protezione e durata.</p>
+                    </div>
+                    <div class="service-item" data-aos="fade-up" data-aos-delay="400">
+                        <div class="icon"><i class='bx bxs-thermometer'></i></div>
+                        <h4>Cappotti Termici</h4>
+                        <p>Soluzioni di isolamento termico a cappotto per un comfort abitativo superiore e un notevole risparmio energetico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Story Section -->
+        <section id="story">
+            <div class="container">
+                <div class="story-wrapper">
+                    <div class="story-content" data-aos="fade-right">
+                        <span class="section-subtitle">La Nostra Storia, La Vostra Garanzia</span>
+                        <h2>Una passione che si costruisce dal 1970</h2>
+                        <p>Fondata da Gianni Fantoni negli anni '70, la nostra impresa è cresciuta su solide basi di duro lavoro, onestà e un'incrollabile dedizione alla qualità. Oggi, portiamo avanti la stessa passione, unendo la saggezza della tradizione con le innovazioni del futuro.</p>
+                        <p>La nostra è più di un'azienda: è una famiglia. E ogni cantiere è la nostra casa, curata con la massima attenzione ai dettagli.</p>
+                        <a href="#chi-siamo" class="btn interactive-element">Scopri la nostra storia</a>
+                    </div>
+                    <div class="story-image" data-aos="fade-left">
+                        <img src="https://images.pexels.com/photos/7218525/pexels-photo-7218525.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="Artigiano al lavoro">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timeline Section -->
+        <section id="chi-siamo">
+            <div class="container text-center">
+                <span class="section-subtitle" data-aos="fade-up">La Nostra Evoluzione</span>
+                <h2 data-aos="fade-up">Tappe di un percorso di successo</h2>
+                <div class="timeline">
+                    <div class="timeline-container left" data-aos="fade-right">
+                        <div class="timeline-content">
+                            <h3>1970 - La Fondazione</h3>
+                            <p>Gianni Fantoni, con un piccolo team e una grande visione, fonda l'impresa individuale, concentrandosi su piccole ristrutturazioni locali.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container right" data-aos="fade-left">
+                        <div class="timeline-content">
+                            <h3>1985 - Prima Grande Opera</h3>
+                            <p>L'impresa si aggiudica il primo appalto per la costruzione di un complesso residenziale, segnando una crescita significativa.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container left" data-aos="fade-right">
+                        <div class="timeline-content">
+                            <h3>2000 - Seconda Generazione</h3>
+                            <p>I figli si uniscono all'azienda, portando nuove competenze e un approccio innovativo, aprendo al settore commerciale.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-container right" data-aos="fade-left">
+                        <div class="timeline-content">
+                            <h3>2020 - Specializzazione Energetica</h3>
+                            <p>Con l'aumento della sensibilità ambientale, l'azienda si specializza in cappotti termici e soluzioni per l'efficienza energetica.</p>
+                        </div>
+                    </div>
+                     <div class="timeline-container left" data-aos="fade-right">
+                        <div class="timeline-content">
+                            <h3>Oggi - Il Futuro</h3>
+                            <p>Continuiamo a costruire il futuro, integrando tecnologie digitali e sostenibilità, senza mai dimenticare i valori delle nostre origini.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <div class="text-center">
+                    <span class="section-subtitle" data-aos="fade-up">Dicono di Noi</span>
+                    <h2 data-aos="fade-up" data-aos-delay="100">La soddisfazione dei nostri clienti</h2>
+                </div>
+                <div class="testimonial-slider" data-aos="fade-up" data-aos-delay="200">
+                    <div class="testimonial active">
+                        <p class="testimonial-quote">“Professionalità e disponibilità impeccabili. Hanno trasformato la nostra vecchia casa in un gioiello moderno, rispettando i tempi e il budget. Assolutamente raccomandati.”</p>
+                        <p class="testimonial-author">Mario Rossi <span>Cliente, Ristrutturazione Villa</span></p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-quote">“Un team serio e affidabile. Ci hanno seguito in ogni fase della costruzione della nostra nuova abitazione, consigliandoci sempre al meglio. Grazie di cuore!”</p>
+                        <p class="testimonial-author">Famiglia Bianchi <span>Cliente, Nuova Costruzione</span></p>
+                    </div>
+                    <div class="testimonial">
+                        <p class="testimonial-quote">“Lavoro di rifacimento tetto eseguito a regola d'arte. Veloci, puliti e precisi. Finalmente abbiamo risolto i problemi di infiltrazione. Ottimo lavoro.”</p>
+                        <p class="testimonial-author">Paolo Verdi <span>Cliente, Rifacimento Copertura</span></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contatti">
+            <div class="container">
+                <div class="text-center">
+                    <span class="section-subtitle" data-aos="fade-up">Contattaci</span>
+                    <h2 data-aos="fade-up" data-aos-delay="100">Pronto a dare vita al tuo progetto?</h2>
+                    <p class="section-intro" data-aos="fade-up" data-aos-delay="200" style="max-width: 600px; margin: 0 auto 3rem;">Compila il modulo o utilizza i nostri contatti diretti. Ti risponderemo entro 24 ore lavorative per discutere delle tue esigenze.</p>
+                </div>
+                <div class="contact-wrapper">
+                    <div class="contact-info" data-aos="fade-right">
+                        <h3>Informazioni di Contatto</h3>
+                        <p>Siamo a tua completa disposizione per sopralluoghi e preventivi gratuiti.</p>
+                        <div class="contact-info-item">
+                            <i class='icon bx bxs-map'></i>
+                            <div>
+                                <h4>Sede Operativa</h4>
+                                <p>Via Roma, 123 - 24121 Bergamo (BG), Italia</p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class='icon bx bxs-phone-call'></i>
+                            <div>
+                                <h4>Telefono</h4>
+                                <p><a href="tel:+390351234567" class="interactive-element">+39 035 1234567</a></p>
+                            </div>
+                        </div>
+                        <div class="contact-info-item">
+                            <i class='icon bx bxs-envelope'></i>
+                            <div>
+                                <h4>Email</h4>
+                                <p><a href="mailto:info@impresafantoni.it" class="interactive-element">info@impresafantoni.it</a></p>
+                            </div>
+                        </div>
+                    </div>
+                    <form action="#" class="contact-form" data-aos="fade-left">
+                        <div class="form-group">
+                            <input type="text" name="name" placeholder="Il tuo nome" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" name="email" placeholder="La tua email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" name="subject" placeholder="Oggetto della richiesta" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea name="message" placeholder="Descrivi il tuo progetto..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn interactive-element">Invia Messaggio</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="100">
+                    <h4>Impresa Fantoni Gianni</h4>
+                    <p>Costruiamo il futuro su fondamenta di esperienza, passione e professionalità. La vostra fiducia è il nostro valore più grande.</p>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="200">
+                    <h4>Link Utili</h4>
+                    <ul>
+                        <li><a href="#home" class="interactive-element">Home</a></li>
+                        <li><a href="#chi-siamo" class="interactive-element">Chi Siamo</a></li>
+                        <li><a href="#servizi" class="interactive-element">Servizi</a></li>
+                        <li><a href="#progetti" class="interactive-element">Progetti</a></li>
+                        <li><a href="#contatti" class="interactive-element">Contatti</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="300">
+                    <h4>I nostri Servizi</h4>
+                    <ul>
+                        <li><a href="#servizi" class="interactive-element">Nuove Costruzioni</a></li>
+                        <li><a href="#servizi" class="interactive-element">Ristrutturazioni</a></li>
+                        <li><a href="#servizi" class="interactive-element">Coperture e Tetti</a></li>
+                        <li><a href="#servizi" class="interactive-element">Cappotti Termici</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col" data-aos="fade-up" data-aos-delay="400">
+                    <h4>Seguici</h4>
+                    <div class="social-links">
+                        <a href="#" class="interactive-element"><i class='bx bxl-facebook'></i></a>
+                        <a href="#" class="interactive-element"><i class='bx bxl-instagram-alt' ></i></a>
+                        <a href="#" class="interactive-element"><i class='bx bxl-linkedin' ></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Impresa Edile Fantoni Gianni S.r.l. - P.IVA 12345678901 - Tutti i diritti riservati.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AOS (Animate On Scroll) JS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- AOS Initialization ---
+            AOS.init({
+                duration: 800,
+                once: true,
+                offset: 50,
+            });
+
+            // --- Custom Cursor ---
+            const cursor = document.querySelector('.cursor');
+            const follower = document.querySelector('.cursor-follower');
+            const interactiveElements = document.querySelectorAll('.interactive-element');
+
+            let posX = 0, posY = 0;
+            let mouseX = 0, mouseY = 0;
+
+            if (window.matchMedia("(min-width: 481px)").matches) {
+                document.addEventListener('mousemove', e => {
+                    mouseX = e.clientX;
+                    mouseY = e.clientY;
+                });
+
+                const followMouse = () => {
+                    posX += (mouseX - posX) / 6;
+                    posY += (mouseY - posY) / 6;
+
+                    cursor.style.transform = `translate(${mouseX}px, ${mouseY}px)`;
+                    follower.style.transform = `translate(${posX}px, ${posY}px)`;
+
+                    requestAnimationFrame(followMouse);
+                };
+                followMouse();
+
+                interactiveElements.forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        follower.classList.add('cursor-grow');
+                        cursor.parentElement.classList.add('cursor-hide');
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        follower.classList.remove('cursor-grow');
+                        cursor.parentElement.classList.remove('cursor-hide');
+                    });
+                });
+            }
+
+
+            // --- Sticky Header ---
+            const header = document.getElementById('header');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            });
+
+            // --- Mobile Navigation ---
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('nav-links');
+            const body = document.body;
+            
+            hamburger.addEventListener('click', () => {
+                navLinks.classList.toggle('active');
+                body.classList.toggle('nav-active');
+                hamburger.classList.toggle('active');
+            });
+
+            // Close mobile nav when a link is clicked
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (navLinks.classList.contains('active')) {
+                        navLinks.classList.remove('active');
+                        body.classList.remove('nav-active');
+                        hamburger.classList.remove('active');
+                    }
+                });
+            });
+
+            // --- Active Nav Link on Scroll ---
+            const sections = document.querySelectorAll('section[id]');
+            const navLi = document.querySelectorAll('.nav-links li a');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - var(--nav-height) - 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLi.forEach(a => {
+                    a.classList.remove('active');
+                    if (a.getAttribute('href').includes(current)) {
+                        a.classList.add('active');
+                    }
+                });
+            });
+
+            // --- Testimonial Slider ---
+            const testimonials = document.querySelectorAll('.testimonial');
+            let currentTestimonial = 0;
+
+            function showTestimonial(index) {
+                testimonials.forEach((testimonial, i) => {
+                    testimonial.classList.remove('active');
+                    if (i === index) {
+                        testimonial.classList.add('active');
+                    }
+                });
+            }
+
+            setInterval(() => {
+                currentTestimonial = (currentTestimonial + 1) % testimonials.length;
+                showTestimonial(currentTestimonial);
+            }, 5000); // Change testimonial every 5 seconds
+        });
+
+    </script>
+</body>
+</html>
